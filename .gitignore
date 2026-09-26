@@ -1,0 +1,28 @@
+# --- PRIVATE: plain-English explainer PDF and any private notes. NEVER commit. ---
+private_docs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Trained model artifacts are rebuilt by build.sh / on startup
+backend/models/*.joblib
+
+# Built frontend copied into the backend at build time
+backend/static/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+.render-node/
+
+# Env & OS
+.env
+.env.*
+.DS_Store
+*.log
+*.tsbuildinfo
