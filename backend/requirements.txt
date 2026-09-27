@@ -1,0 +1,7 @@
+# Production runtime (kept tiny for Render's 512 MB free tier - no torch, no whisper)
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+scikit-learn>=1.4,<2
+joblib>=1.3,<2
+numpy>=1.26,<3
+rapidfuzz>=3.6,<4
