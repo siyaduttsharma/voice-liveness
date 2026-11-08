@@ -1,0 +1,179 @@
+{
+  "model_name": "random_forest",
+  "version": "1.0.0",
+  "feature_names": [
+    "mean_ttfs_ms",
+    "min_ttfs_ms",
+    "max_ttfs_ms",
+    "latency_variance",
+    "ttfs_cv",
+    "mean_correctness",
+    "min_correctness",
+    "mean_speech_duration_ms",
+    "duration_cv",
+    "speech_rate_std"
+  ],
+  "classes": [
+    "human",
+    "replay_bot",
+    "llm_bot"
+  ],
+  "thresholds": {
+    "pass": 0.7,
+    "block": 0.35
+  },
+  "metrics": {
+    "model": "random_forest",
+    "roc_auc_ovr_macro": 0.9919,
+    "roc_auc_human_vs_bot": 0.9921,
+    "per_class": {
+      "human": {
+        "precision": 0.9601,
+        "recall": 0.9647,
+        "f1-score": 0.9624
+      },
+      "replay_bot": {
+        "precision": 0.9904,
+        "recall": 0.992,
+        "f1-score": 0.9912
+      },
+      "llm_bot": {
+        "precision": 0.9631,
+        "recall": 0.957,
+        "f1-score": 0.9601
+      }
+    },
+    "accuracy": 0.9712,
+    "confusion_matrix": [
+      [
+        602,
+        2,
+        20
+      ],
+      [
+        2,
+        618,
+        3
+      ],
+      [
+        23,
+        4,
+        601
+      ]
+    ],
+    "tier_rates": {
+      "human_pass_rate": 0.9455,
+      "human_block_rate": 0.0288,
+      "bot_block_rate": 0.9672,
+      "bot_pass_rate": 0.0112
+    }
+  },
+  "feature_importances": {
+    "mean_ttfs_ms": 0.086,
+    "min_ttfs_ms": 0.1701,
+    "max_ttfs_ms": 0.0708,
+    "latency_variance": 0.0063,
+    "ttfs_cv": 0.0155,
+    "mean_correctness": 0.2119,
+    "min_correctness": 0.1638,
+    "mean_speech_duration_ms": 0.0097,
+    "duration_cv": 0.1582,
+    "speech_rate_std": 0.1078
+  },
+  "trained_at": "2026-12-09T06:49:53Z",
+  "n_train": 5625,
+  "all_candidates": {
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "roc_auc_ovr_macro": 0.9893,
+      "roc_auc_human_vs_bot": 0.9883,
+      "per_class": {
+        "human": {
+          "precision": 0.9412,
+          "recall": 0.9231,
+          "f1-score": 0.932
+        },
+        "replay_bot": {
+          "precision": 0.9763,
+          "recall": 0.992,
+          "f1-score": 0.9841
+        },
+        "llm_bot": {
+          "precision": 0.9365,
+          "recall": 0.9395,
+          "f1-score": 0.938
+        }
+      },
+      "accuracy": 0.9515,
+      "confusion_matrix": [
+        [
+          576,
+          11,
+          37
+        ],
+        [
+          2,
+          618,
+          3
+        ],
+        [
+          34,
+          4,
+          590
+        ]
+      ],
+      "tier_rates": {
+        "human_pass_rate": 0.8622,
+        "human_block_rate": 0.0529,
+        "bot_block_rate": 0.9544,
+        "bot_pass_rate": 0.0128
+      }
+    },
+    "random_forest": {
+      "model": "random_forest",
+      "roc_auc_ovr_macro": 0.9919,
+      "roc_auc_human_vs_bot": 0.9921,
+      "per_class": {
+        "human": {
+          "precision": 0.9601,
+          "recall": 0.9647,
+          "f1-score": 0.9624
+        },
+        "replay_bot": {
+          "precision": 0.9904,
+          "recall": 0.992,
+          "f1-score": 0.9912
+        },
+        "llm_bot": {
+          "precision": 0.9631,
+          "recall": 0.957,
+          "f1-score": 0.9601
+        }
+      },
+      "accuracy": 0.9712,
+      "confusion_matrix": [
+        [
+          602,
+          2,
+          20
+        ],
+        [
+          2,
+          618,
+          3
+        ],
+        [
+          23,
+          4,
+          601
+        ]
+      ],
+      "tier_rates": {
+        "human_pass_rate": 0.9455,
+        "human_block_rate": 0.0288,
+        "bot_block_rate": 0.9672,
+        "bot_pass_rate": 0.0112
+      }
+    }
+  }
+}
