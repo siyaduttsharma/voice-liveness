@@ -1,0 +1,26 @@
+# Render Blueprint - one free Web Service serves the API, the WebSocket and the React app.
+# Deploy: Render Dashboard -> New -> Blueprint -> pick this repo -> Apply.
+services:
+  - type: web
+    name: voice-liveness
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: ./build.sh build
+    startCommand: ./build.sh start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: STT_PROVIDER
+        value: browser
+      - key: SIM_TIME_SCALE
+        value: "1.0"
+      - key: MAX_SESSIONS
+        value: "500"
